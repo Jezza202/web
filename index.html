@@ -43,7 +43,7 @@
       padding: 62px 0 76px;
     }
 
-    .hero { text-align: center; margin-bottom: 36px; }
+    .hero { text-align: center; margin-bottom: 22px; }
     .moon-mark {
       display: inline-grid;
       width: 54px;
@@ -74,6 +74,36 @@
       color: #b7a9c8;
       font-size: .96rem;
       letter-spacing: .08em;
+    }
+
+    .discord-invite {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 0 auto 28px;
+      padding: 11px 18px;
+      border: 1px solid rgba(215, 186, 255, .28);
+      border-radius: 999px;
+      color: #eee2ff;
+      background: rgba(163, 113, 239, .14);
+      box-shadow: 0 0 26px rgba(171, 124, 255, .1);
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color .2s, background .2s, box-shadow .2s;
+    }
+
+    .discord-invite:hover {
+      border-color: var(--lavender);
+      background: rgba(163, 113, 239, .24);
+      box-shadow: 0 0 30px var(--glow);
+    }
+
+    .discord-invite:focus-visible {
+      outline: 2px solid var(--lavender);
+      outline-offset: 3px;
     }
 
     .guide {
@@ -228,6 +258,10 @@
       <h1>Moonlight Lounge</h1>
       <p class="subtitle">A little guide to everything happening after dark</p>
     </header>
+
+    <a class="discord-invite" href="https://discord.gg/78PF8ZTcWJ" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">✦</span> Join us on Discord <span aria-hidden="true">↗</span>
+    </a>
 
     <section class="guide" aria-labelledby="guide-title">
       <div class="guide-top">
