@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b1b">
+  <title>Moonlight Lounge — Command Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #100b1b;
+      --panel: #191225;
+      --panel-raised: #211832;
+      --line: rgba(215, 187, 255, .13);
+      --muted: #a79bb7;
+      --text: #f4effa;
+      --lavender: #d7baff;
+      --purple: #aa7cff;
+      --glow: rgba(171, 124, 255, .2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(128, 77, 185, .3), transparent 49%),
+        radial-gradient(circle at 8% 43%, rgba(112, 78, 161, .08) 0 1px, transparent 2px),
+        radial-gradient(circle at 86% 22%, rgba(210, 183, 255, .18) 0 1px, transparent 2px),
+        var(--night);
+      background-size: auto, 190px 190px, 250px 250px, auto;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .page {
+      width: min(100% - 36px, 1040px);
+      margin: 0 auto;
+      padding: 62px 0 76px;
+    }
+
+    .hero { text-align: center; margin-bottom: 36px; }
+    .moon-mark {
+      display: inline-grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      margin-bottom: 15px;
+      border: 1px solid rgba(215, 186, 255, .24);
+      border-radius: 50%;
+      color: var(--lavender);
+      background: rgba(187, 146, 255, .08);
+      box-shadow: 0 0 34px var(--glow);
+      font-size: 25px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--lavender);
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(2.7rem, 8vw, 5.2rem);
+      font-weight: 500;
+      letter-spacing: .035em;
+      line-height: 1.08;
+      text-shadow: 0 0 36px rgba(183, 139, 255, .35);
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: #b7a9c8;
+      font-size: .96rem;
+      letter-spacing: .08em;
+    }
+
+    .guide {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(25, 18, 37, .88);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .3), 0 0 60px rgba(122, 76, 182, .08);
+      backdrop-filter: blur(14px);
+    }
+
+    .guide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 28px 20px;
+    }
+
+    .guide-title {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 500;
+    }
+
+    .guide-intro {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .search {
+      width: min(260px, 38%);
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      color: var(--text);
+      background: rgba(9, 6, 15, .55);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .search::placeholder { color: #877a98; }
+    .search:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--glow); }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 0 28px 18px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: #b1a5c1;
+      background: transparent;
+      cursor: pointer;
+      font-size: .87rem;
+      transition: color .2s, border-color .2s, background .2s;
+    }
+
+    .tab:hover { color: var(--text); background: rgba(255,255,255,.04); }
+    .tab[aria-selected="true"] {
+      border-color: rgba(191, 151, 255, .22);
+      color: #eadbff;
+      background: rgba(163, 113, 239, .15);
+    }
+
+    .command-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      padding: 25px 28px 30px;
+    }
+
+    .category {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid rgba(215, 187, 255, .1);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .018);
+    }
+
+    .category h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--lavender);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+
+    .category h3::after {
+      height: 1px;
+      flex: 1;
+      content: "";
+      background: linear-gradient(90deg, rgba(189, 147, 255, .22), transparent);
+    }
+
+    .command {
+      display: grid;
+      grid-template-columns: minmax(155px, .9fr) minmax(0, 1.4fr);
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(215, 187, 255, .065);
+      align-items: baseline;
+    }
+
+    .command:last-child { border-bottom: 0; padding-bottom: 0; }
+    .syntax {
+      color: #e2caff;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: .78rem;
+      overflow-wrap: anywhere;
+    }
+    .description { color: #b0a5bd; font-size: .82rem; line-height: 1.5; }
+    .empty { grid-column: 1 / -1; padding: 42px 12px; color: var(--muted); text-align: center; }
+
+    footer {
+      padding-top: 20px;
+      color: #81758e;
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .page { width: min(100% - 22px, 560px); padding-top: 42px; }
+      .guide-top { align-items: stretch; flex-direction: column; padding: 22px 18px 17px; }
+      .search { width: 100%; }
+      .tabs { padding: 0 18px 15px; }
+      .command-list { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+    }
+
+    @media (max-width: 420px) {
+      .command { grid-template-columns: 1fr; gap: 3px; }
+      .category { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="moon-mark" aria-hidden="true">☾</div>
+      <h1>Moonlight Lounge</h1>
+      <p class="subtitle">A little guide to everything happening after dark</p>
+    </header>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="guide-top">
+        <div>
+          <h2 class="guide-title" id="guide-title">Command guide</h2>
+          <p class="guide-intro">Use <code>/</code> for slash commands or <code>!</code> for text commands.</p>
+        </div>
+        <input class="search" id="command-search" type="search" placeholder="Search commands…" aria-label="Search commands">
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Command categories">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-category="all">All commands</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-category="help">Help</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-category="games">Games</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-category="community">Community</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-category="tickets">Tickets</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-category="moderation">Moderation</button>
+      </div>
+
+      <div class="command-list" id="command-list" aria-live="polite">
+        <section class="category" data-section="help" aria-labelledby="help-heading">
+          <h3 id="help-heading">HELP</h3>
+          <div class="command"><code class="syntax">!help or /help</code><span class="description">Open the command guide.</span></div>
+          <div class="command"><code class="syntax">!commands or /commands</code><span class="description">List member commands.</span></div>
+        </section>
+
+        <section class="category" data-section="games" aria-labelledby="games-heading">
+          <h3 id="games-heading">GAMES</h3>
+          <div class="command"><code class="syntax">!count start|stop|reset|status</code><span class="description">Manage the counting game.</span></div>
+          <div class="command"><code class="syntax">!pokemon start|stop|status</code><span class="description">Manage Pokemon spawns.</span></div>
+          <div class="command"><code class="syntax">!catch &lt;name&gt;</code><span class="description">Catch a spawned Pokemon.</span></div>
+          <div class="command"><code class="syntax">!pet adopt [name]</code><span class="description">Adopt a pet.</span></div>
+          <div class="command"><code class="syntax">!pet rename &lt;name&gt;</code><span class="description">Rename your pet.</span></div>
+          <div class="command"><code class="syntax">!pet feed</code><span class="description">Feed your pet.</span></div>
+          <div class="command"><code class="syntax">!pet work</code><span class="description">Earn coins.</span></div>
+          <div class="command"><code class="syntax">!pet shop</code><span class="description">Open the pet shop.</span></div>
+          <div class="command"><code class="syntax">!pet money</code><span class="description">Check coins and food.</span></div>
+          <div class="command"><code class="syntax">!pet status</code><span class="description">View your pet.</span></div>
+          <div class="command"><code class="syntax">!pet guide</code><span class="description">View the pet game guide.</span></div>
+          <div class="command"><code class="syntax">!pet reset</code><span class="description">Release your pet.</span></div>
+        </section>
+
+        <section class="category" data-section="community" aria-labelledby="community-heading">
+          <h3 id="community-heading">COMMUNITY</h3>
+          <div class="command"><code class="syntax">!staff</code><span class="description">List the staff.</span></div>
+          <div class="command"><code class="syntax">!welcome set|off|status</code><span class="description">Manage welcome messages.</span></div>
+          <div class="command"><code class="syntax">!messageleaderboard</code><span class="description">Show the message activity leaderboard.</span></div>
+          <div class="command"><code class="syntax">!quiz setup</code><span class="description">Set up daily quizzes.</span></div>
+          <div class="command"><code class="syntax">!quiz shop</code><span class="description">Open the quiz rewards shop.</span></div>
+          <div class="command"><code class="syntax">!quiz balance</code><span class="description">Check quiz points.</span></div>
+          <div class="command"><code class="syntax">!quiz leaderboard</code><span class="description">Show quiz rankings.</span></div>
+          <div class="command"><code class="syntax">!membertracker setup|status|off</code><span class="description">Manage the member-count voice channel.</span></div>
+        </section>
+
+        <section class="category" data-section="tickets" aria-labelledby="tickets-heading">
+          <h3 id="tickets-heading">TICKETS</h3>
+          <div class="command"><code class="syntax">!ticket setup</code><span class="description">Configure support tickets.</span></div>
+          <div class="command"><code class="syntax">!ticket panel</code><span class="description">Post the ticket request panel.</span></div>
+          <div class="command"><code class="syntax">!ticket create [reason]</code><span class="description">Open a private ticket.</span></div>
+          <div class="command"><code class="syntax">!ticket close [reason]</code><span class="description">Close the ticket.</span></div>
+        </section>
+
+        <section class="category" data-section="moderation" aria-labelledby="moderation-heading">
+          <h3 id="moderation-heading">MODERATION</h3>
+          <div class="command"><code class="syntax">!autorole set|off|status</code><span class="description">Manage the role given to new members.</span></div>
+          <div class="command"><code class="syntax">!role add|remove &lt;role&gt; &lt;member&gt;</code><span class="description">Add or remove a role.</span></div>
+          <div class="command"><code class="syntax">!kick &lt;member&gt; [reason]</code><span class="description">Kick a member.</span></div>
+          <div class="command"><code class="syntax">!ban &lt;member&gt; [reason]</code><span class="description">Ban a member.</span></div>
+          <div class="command"><code class="syntax">!timeout &lt;member&gt; &lt;duration&gt; [reason]</code><span class="description">Timeout or untimeout a member.</span></div>
+          <div class="command"><code class="syntax">!antilink on|off|status</code><span class="description">Manage link filtering.</span></div>
+          <div class="command"><code class="syntax">!logchannel set|off|status</code><span class="description">Manage the server log channel.</span></div>
+          <div class="command"><code class="syntax">!profanityfilter on|off|status</code><span class="description">Manage Discord's profanity filter.</span></div>
+        </section>
+        <p class="empty" id="empty-message" hidden>No commands found. Try another search.</p>
+      </div>
+    </section>
+    <footer>Take a seat, stay awhile, and enjoy the moonlight.</footer>
+  </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll(".tab")];
+    const sections = [...document.querySelectorAll(".category")];
+    const search = document.querySelector("#command-search");
+    const emptyMessage = document.querySelector("#empty-message");
+    let activeCategory = "all";
+
+    function updateCommands() {
+      const query = search.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      for (const section of sections) {
+        const categoryMatches = activeCategory === "all" || section.dataset.section === activeCategory;
+        let commandCount = 0;
+
+        for (const command of section.querySelectorAll(".command")) {
+          const matches = categoryMatches && command.textContent.toLowerCase().includes(query);
+          command.hidden = !matches;
+          if (matches) commandCount++;
+        }
+
+        section.hidden = commandCount === 0;
+        visibleCount += commandCount;
+      }
+
+      emptyMessage.hidden = visibleCount > 0;
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        activeCategory = tab.dataset.category;
+        for (const item of tabs) item.setAttribute("aria-selected", String(item === tab));
+        updateCommands();
+      });
+    }
+
+    search.addEventListener("input", updateCommands);
+  </script>
+</body>
+</html>
