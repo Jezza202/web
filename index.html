@@ -76,13 +76,71 @@
       letter-spacing: .08em;
     }
 
+    .page-navigation {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .page-tab {
+      min-width: 116px;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: #b1a5c1;
+      background: rgba(25, 18, 37, .72);
+      cursor: pointer;
+      font-weight: 600;
+      transition: color .2s, border-color .2s, background .2s;
+    }
+
+    .page-tab:hover { color: var(--text); border-color: rgba(215, 186, 255, .3); }
+    .page-tab[aria-selected="true"] {
+      border-color: rgba(191, 151, 255, .38);
+      color: #eadbff;
+      background: rgba(163, 113, 239, .2);
+    }
+
+    .page-tab:focus-visible {
+      outline: 2px solid var(--lavender);
+      outline-offset: 3px;
+    }
+
+    .home-panel {
+      padding: clamp(28px, 6vw, 58px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(25, 18, 37, .88);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .3), 0 0 60px rgba(122, 76, 182, .08);
+      text-align: center;
+    }
+
+    .home-panel h2 {
+      margin: 0 0 18px;
+      color: var(--lavender);
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 500;
+    }
+
+    .home-panel p {
+      max-width: 690px;
+      margin: 0 auto 15px;
+      color: #c1b6ce;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .home-panel p:last-of-type { margin-bottom: 0; }
+
     .discord-invite {
       display: flex;
       width: fit-content;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      margin: 0 auto 28px;
+      margin: 28px auto 0;
       padding: 11px 18px;
       border: 1px solid rgba(215, 186, 255, .28);
       border-radius: 999px;
@@ -256,14 +314,25 @@
     <header class="hero">
       <div class="moon-mark" aria-hidden="true">☾</div>
       <h1>Moonlight Lounge</h1>
-      <p class="subtitle">A little guide to everything happening after dark</p>
+      <p class="subtitle">A cozy place to game, unwind, and find your people</p>
     </header>
 
-    <a class="discord-invite" href="https://discord.gg/78PF8ZTcWJ" target="_blank" rel="noopener noreferrer">
-      <span aria-hidden="true">✦</span> Join us on Discord <span aria-hidden="true">↗</span>
-    </a>
+    <nav class="page-navigation" role="tablist" aria-label="Main pages">
+      <button class="page-tab" id="home-tab" type="button" role="tab" aria-selected="true" aria-controls="home-page">Home</button>
+      <button class="page-tab" id="commands-tab" type="button" role="tab" aria-selected="false" aria-controls="commands-page">Commands</button>
+    </nav>
 
-    <section class="guide" aria-labelledby="guide-title">
+    <section class="home-panel" id="home-page" role="tabpanel" aria-labelledby="home-tab">
+      <h2>Welcome to Moonlight Lounge</h2>
+      <p>We're an up-and-coming community growing into a relaxed place to game, unwind, hang out, and make new friends.</p>
+      <p>Our main goal is to provide a safe place where everyone can come and chill. We won't tolerate discrimination, abuse, misuse of power, or bullying.</p>
+      <a class="discord-invite" href="https://discord.gg/78PF8ZTcWJ" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">✦</span> Join us on Discord <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <section id="commands-page" role="tabpanel" aria-labelledby="commands-tab" hidden>
+      <section class="guide" aria-labelledby="guide-title">
       <div class="guide-top">
         <div>
           <h2 class="guide-title" id="guide-title">Command guide</h2>
@@ -337,16 +406,27 @@
         </section>
         <p class="empty" id="empty-message" hidden>No commands found. Try another search.</p>
       </div>
+      </section>
     </section>
     <footer>Take a seat, stay awhile, and enjoy the moonlight.</footer>
   </main>
 
   <script>
+    const pageTabs = [...document.querySelectorAll(".page-tab")];
+    const pages = [...document.querySelectorAll('[role="tabpanel"]')];
     const tabs = [...document.querySelectorAll(".tab")];
     const sections = [...document.querySelectorAll(".category")];
     const search = document.querySelector("#command-search");
     const emptyMessage = document.querySelector("#empty-message");
     let activeCategory = "all";
+
+    for (const tab of pageTabs) {
+      tab.addEventListener("click", () => {
+        const selectedPage = tab.getAttribute("aria-controls");
+        for (const item of pageTabs) item.setAttribute("aria-selected", String(item === tab));
+        for (const page of pages) page.hidden = page.id !== selectedPage;
+      });
+    }
 
     function updateCommands() {
       const query = search.value.trim().toLowerCase();
